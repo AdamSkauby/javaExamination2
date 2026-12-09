@@ -45,7 +45,9 @@ public class Main {
         fragaOmBibliotekarie(scanner);
 
         Main bibliotek = new Main();
-        bibliotek.laggTill(new Tidning("Exempeltidningen", 1, "2026-12-09", "Exempelförlaget"));
+        bibliotek.laggTill(new Tidning("Aftonbladet", 1, "2026-12-09", "Schibsted"));
+        bibliotek.laggTill(new Tidning("Dagens Nyheter", 2, "2026-12-09", "Bonnier"));
+        bibliotek.laggTill(new Tidning("Kalle Anka & Co", 3, "2026-12-07", "Egmont"));
         bibliotek.visaAlla();
     }
 }
