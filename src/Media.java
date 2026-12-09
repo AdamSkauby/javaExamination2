@@ -4,9 +4,12 @@ public abstract class Media {
     private int id;
 
     public Media(String titel, int id) {
-        this.titel = titel;
+        this.titel = "Okänd titel";
+		setTitel(titel);
         this.id = id;
     }
+
+	public abstract void visaInfo();
 
     public String getTitel() {
         return titel;
@@ -15,5 +18,15 @@ public abstract class Media {
     public int getId() {
         return id;
     }
+
+	public void setTitel(String nyTitel) {
+		if (nyTitel == null || nyTitel.trim().isEmpty()) {
+			System.out.println("Titeln får inte vara tom. Behåller: " + this.titel);
+		} else {
+			this.titel = nyTitel;
+		}
+	}
 }
+
+
 
