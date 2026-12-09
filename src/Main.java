@@ -5,7 +5,7 @@ import java.util.Scanner;
 
 public class Main {
 
-    private static final String BIBLIOTEKARIE_LOSENORD = "Bok123";
+    private static final String BIBLIOTEKARIE_LOSENORD = "Bok1234";
     private final List<Media> samling = new ArrayList<>();
 
     private static void fragaOmBibliotekarie(Scanner scanner) {
