@@ -36,7 +36,7 @@ public class Main {
 
     public void visaAlla() {
         for (Media media : samling) {
-            System.out.println(media);
+            media.visaInfo();
         }
     }
 
@@ -48,6 +48,8 @@ public class Main {
         bibliotek.laggTill(new Tidning("Aftonbladet", 1, "2026-12-09", "Schibsted"));
         bibliotek.laggTill(new Tidning("Dagens Nyheter", 2, "2026-12-09", "Bonnier"));
         bibliotek.laggTill(new Tidning("Kalle Anka & Co", 3, "2026-12-07", "Egmont"));
+		bibliotek.laggTill(new Bok("Pippi Långstrump", 4, "Astrid Lindgren", "Rabén & Sjögren", 1945));
+		bibliotek.laggTill(new Bok("Män som hatar kvinnor", 5, "Stieg Larsson", "Norstedts", 2005));
         bibliotek.visaAlla();
     }
 }
