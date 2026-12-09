@@ -1,4 +1,5 @@
 public abstract class Media {
+    private static final String BIBLIOTEKETS_NAMN = "Vårt Bibliotek"; // Konstant namn som visas i välkomsttexten.
     private String titel;
     private int id;
 
