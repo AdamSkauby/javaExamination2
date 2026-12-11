@@ -50,6 +50,8 @@ public class Main {
         bibliotek.laggTill(new Tidning("Kalle Anka & Co", 3, "2026-12-07", "Egmont"));
 		bibliotek.laggTill(new Bok("Pippi Långstrump", 4, "Astrid Lindgren", "Rabén & Sjögren", 1945));
 		bibliotek.laggTill(new Bok("Män som hatar kvinnor", 5, "Stieg Larsson", "Norstedts", 2005));
+        bibliotek.laggTill(new Spel("Halo 2", 6, "Xbox", 16));
+        bibliotek.laggTill(new Spel("Mario Kart World", 7, "Nintendo", 3));
         bibliotek.visaAlla();
     }
 }
