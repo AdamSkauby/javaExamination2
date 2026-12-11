@@ -31,7 +31,7 @@ public class Spel extends Media {
 
     public void setPlattform(String nyPlattform) {
         if (nyPlattform == null || nyPlattform.trim().isEmpty()) {
-            System.out.println("Utgivare får inte vara tom. Behåller: " + this.plattform);
+            System.out.println("Plattform får inte vara tom. Behåller: " + this.plattform);
         } else {
             this.plattform = nyPlattform;
         }
