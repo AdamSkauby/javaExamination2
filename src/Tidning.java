@@ -9,10 +9,9 @@ public class Tidning extends Media {
     }
 
     @Override
-    public String toString() {
-        return "Tidning: " + getTitel()
-                + ", utgivningsdatum: " + utgivningsdatum
-                + ", förlag: " + forlag
-                + ", id: " + getId();
+    public void visaInfo() {
+        System.out.println("[Tidning] ID: " + getId() + " | Titel: " + getTitel()
+                + " | Utgivningsdatum: " + utgivningsdatum
+                + " | Förlag: " + forlag);
     }
 }
