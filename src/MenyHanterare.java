@@ -2,6 +2,9 @@ import java.util.Scanner;
 
 public class MenyHanterare {
     private static final String BIBLIOTEKARIE_LOSENORD = "Bok1234";
+    private static final int TYP_BOK = 1;
+    private static final int TYP_TIDNING = 2;
+    private static final int TYP_SPEL = 3;
     private boolean arPersonal;
 
     public void startaMeny(Main bibliotek, Scanner scanner) {
@@ -71,9 +74,10 @@ public class MenyHanterare {
     }
 
     private void laggTillMedia(Main bibliotek, Scanner scanner) {
-        System.out.println("Välj typ: 1. Bok  2. Tidning  3. Spel");
+        System.out.println("Välj typ: " + TYP_BOK + ". Bok  "
+                + TYP_TIDNING + ". Tidning  " + TYP_SPEL + ". Spel");
         int typ = lasHelTal(scanner, "Typ: ");
-        if (typ < 1 || typ > 3) {
+        if (typ != TYP_BOK && typ != TYP_TIDNING && typ != TYP_SPEL) {
             System.out.println("Ogiltig mediatyp.");
             return;
         }
@@ -101,13 +105,27 @@ public class MenyHanterare {
             return;
         }
 
-        int typ = hamtaTyp(befintligtMedia);
-        Media uppdateratMedia = lasMedia(scanner, typ, id);
-        if (bibliotek.uppdatera(uppdateratMedia)) {
-            System.out.println("Mediet har ändrats.");
-        } else {
-            System.out.println("Mediet kunde inte ändras.");
+        befintligtMedia.setTitel(lasTextEllerBefintlig(
+                scanner, "Titel", befintligtMedia.getTitel()));
+
+        if (befintligtMedia instanceof Bok) {
+            Bok bok = (Bok) befintligtMedia;
+            bok.setForfattare(lasTextEllerBefintlig(scanner, "Författare", bok.getForfattare()));
+            bok.setUtgivare(lasTextEllerBefintlig(scanner, "Utgivare", bok.getUtgivare()));
+            bok.setUtgivningsar(lasHelTalEllerBefintligt(
+                    scanner, "Utgivningsår", bok.getUtgivningsar()));
+        } else if (befintligtMedia instanceof Tidning) {
+            Tidning tidning = (Tidning) befintligtMedia;
+            tidning.setUtgivningsdatum(lasTextEllerBefintlig(
+                    scanner, "Utgivningsdatum", tidning.getUtgivningsdatum()));
+            tidning.setForlag(lasTextEllerBefintlig(scanner, "Förlag", tidning.getForlag()));
+        } else if (befintligtMedia instanceof Spel) {
+            Spel spel = (Spel) befintligtMedia;
+            spel.setPlattform(lasTextEllerBefintlig(scanner, "Plattform", spel.getPlattform()));
+            spel.setAldersgrans(lasHelTalEllerBefintligt(
+                    scanner, "Åldersgräns", spel.getAldersgrans()));
         }
+        System.out.println("Mediet har ändrats.");
     }
 
     private void raderaMedia(Main bibliotek, Scanner scanner) {
@@ -123,35 +141,22 @@ public class MenyHanterare {
     private Media lasMedia(Scanner scanner, int typ, int id) {
         String titel = lasText(scanner, "Titel: ");
         switch (typ) {
-            case 1:
+            case TYP_BOK:
                 String forfattare = lasText(scanner, "Författare: ");
                 String utgivare = lasText(scanner, "Utgivare: ");
                 int utgivningsar = lasHelTal(scanner, "Utgivningsår: ");
                 return new Bok(titel, id, forfattare, utgivare, utgivningsar);
-            case 2:
+            case TYP_TIDNING:
                 String utgivningsdatum = lasText(scanner, "Utgivningsdatum: ");
                 String forlag = lasText(scanner, "Förlag: ");
                 return new Tidning(titel, id, utgivningsdatum, forlag);
-            case 3:
+            case TYP_SPEL:
                 String plattform = lasText(scanner, "Plattform: ");
                 int aldersgrans = lasHelTal(scanner, "Åldersgräns: ");
                 return new Spel(titel, id, plattform, aldersgrans);
             default:
                 throw new IllegalArgumentException("Ogiltig mediatyp: " + typ);
         }
-    }
-
-    private int hamtaTyp(Media media) {
-        if (media instanceof Bok) {
-            return 1;
-        }
-        if (media instanceof Tidning) {
-            return 2;
-        }
-        if (media instanceof Spel) {
-            return 3;
-        }
-        throw new IllegalArgumentException("Okänd mediatyp: " + media.getClass().getName());
     }
 
     private void loggaInPersonal(Scanner scanner) {
@@ -174,6 +179,27 @@ public class MenyHanterare {
                 return input;
             }
             System.out.println("Värdet får inte vara tomt.");
+        }
+    }
+
+    private static String lasTextEllerBefintlig(Scanner scanner, String falt, String befintligtVarde) {
+        System.out.print(falt + " [" + befintligtVarde + "] (lämna tomt för att behålla): ");
+        String input = scanner.nextLine().trim();
+        return input.isEmpty() ? befintligtVarde : input;
+    }
+
+    private static int lasHelTalEllerBefintligt(Scanner scanner, String falt, int befintligtVarde) {
+        while (true) {
+            System.out.print(falt + " [" + befintligtVarde + "] (lämna tomt för att behålla): ");
+            String input = scanner.nextLine().trim();
+            if (input.isEmpty()) {
+                return befintligtVarde;
+            }
+            try {
+                return Integer.parseInt(input);
+            } catch (NumberFormatException e) {
+                System.out.println("Felaktig inmatning ('" + input + "'). Skriv ett heltal och försök igen.");
+            }
         }
     }
 
