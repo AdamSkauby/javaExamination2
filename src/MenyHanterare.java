@@ -32,7 +32,8 @@ public class MenyHanterare {
                     bibliotek.visaAlla();
                     break;
                 case 2:
-                    System.out.println("Sökfunktion kopplas in här...");
+                    SokHanterare sokHanterare = new SokHanterare();
+                    sokHanterare.sokMedia(bibliotek, scanner);
                     break;
                 case 3:
                     if (arPersonal) {
